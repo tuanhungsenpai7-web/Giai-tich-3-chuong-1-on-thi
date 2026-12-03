@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PH1121 Master Studio — Bài Giảng Trực Quan, Mini-Test, 44 BT Định Hướng & Đề Thi Thử GK HUST</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">HUST · PH1121</span>
+      <div class="brand-text">
+        <div class="brand-title">VLĐC 2 Master Studio</div>
+        <div class="brand-sub">Giữa Kì 3 Chương · Đề Cương Rút Gọn</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button class="nav-tab active" data-tab="lecture" title="1. Bài Giảng &amp; Mini-Test">
+        <span class="tab-ico">📖</span>
+        <span class="tab-lbl">1. Bài Giảng</span>
+        <span class="tab-mob">Bài Giảng</span>
+      </button>
+      <button class="nav-tab" data-tab="exercises" title="2. 44 Bài Tập Định Hướng (Chép Vở)">
+        <span class="tab-ico">📝</span>
+        <span class="tab-lbl">2. 44 Bài Tập</span>
+        <span class="tab-mob">44 Bài Tập</span>
+      </button>
+      <button class="nav-tab" data-tab="exam" title="3. Đề Thi Thử (15 câu / 30 phút)">
+        <span class="tab-ico">⏱️</span>
+        <span class="tab-lbl">3. Đề Thi Thử</span>
+        <span class="tab-mob">Thi Thử</span>
+      </button>
+      <button class="nav-tab" data-tab="cheatsheet" title="4. Phao Tư Duy Tổng Hợp">
+        <span class="tab-ico">⚡</span>
+        <span class="tab-lbl">4. Phao Tư Duy</span>
+        <span class="tab-mob">Phao Thi</span>
+      </button>
+    </nav>
+
+    <div class="topbar-tools">
+      <div class="print-split" title="In nhanh 1 click ra PDF / giấy A4 chuẩn chỉnh (Ctrl+P)">
+        <button class="btn-print-main" id="btn-print-smart">🖨️ <span class="pm-full">In Toàn Bộ Bài Giảng (33)</span><span class="pm-short">In PDF</span></button>
+        <button class="btn-print-caret" id="btn-toggle-print-menu" aria-label="Chọn nhanh chế độ in PDF" aria-expanded="false">▾</button>
+      </div>
+      <button class="btn-const" id="btn-toggle-theme" title="Chuyển chế độ Nền Sáng / Dịu Mắt"><span class="tool-ico">🌙</span><span class="tool-lbl"> Dịu Mắt</span></button>
+      <button class="btn-const" id="btn-toggle-const" title="Mở bảng Hằng số Vật Lí HUST"><span class="tool-ico">🔢</span><span class="tool-lbl"> Hằng Số</span></button>
+    </div>
+  </header>
+
+  <div class="const-drawer" id="const-drawer">
+    <div class="drawer-inner">
+      <div class="const-head">
+        <strong>🔢 Bảng Hằng Số Chuẩn Thi Giữa Kì HUST (PH1121)</strong>
+        <button class="drawer-close-btn" id="btn-close-const" aria-label="Đóng bảng hằng số">✕ Đóng</button>
+      </div>
+      <div class="const-grid">
+        <span class="const-pill"><b>π</b> = 3,14</span>
+        <span class="const-pill"><b>g</b> = 9,81 m/s²</span>
+        <span class="const-pill"><b>ε₀</b> = 8,86·10⁻¹² C²/(N·m²)</span>
+        <span class="const-pill"><b>k = 1/(4πε₀)</b> = 8,986·10⁹ ≈ 9·10⁹ N·m²/C²</span>
+        <span class="const-pill"><b>μ₀</b> = 4π·10⁻⁷ H/m (<b>μ₀/2π</b> = 2·10⁻⁷)</span>
+        <span class="const-pill"><b>e</b> = 1,60·10⁻¹⁹ C</span>
+        <span class="const-pill"><b>m<sub>e</sub></b> = 9,1·10⁻³¹ kg</span>
+        <span class="const-pill"><b>m<sub>p</sub></b> = 1,67·10⁻²⁷ kg</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="print-drawer" id="print-drawer">
+    <div class="drawer-inner">
+      <div class="print-drawer-head">
+        <div>
+          <strong>🖨️ Chế Độ In Ấn Chuẩn A4 — 1 Click Xuất Đầy Đủ PDF / Giấy</strong>
+          <div class="print-drawer-sub">Tự động chuyển nền trắng mực đậm · Mỗi bài giảng bắt đầu đúng 1 mặt/trang mới · Giữ nguyên hình SVG, công thức &amp; từng bước giải không cắt ngang</div>
+        </div>
+        <div class="print-head-right">
+          <span class="print-shortcut-tip">Mẹo xuất PDF đẹp: Chọn <b>Lưu dưới dạng PDF</b> · Tắt <i>Đầu trang &amp; chân trang</i></span>
+          <button class="drawer-close-btn drawer-close-light" id="btn-close-print" aria-label="Đóng menu in">✕ Đóng</button>
+        </div>
+      </div>
+    <div class="print-presets-grid">
+      <button class="print-preset-btn" data-print-mode="lectures_all">
+        <span class="pp-title">📘 Trọn Bộ Bài Giảng + Mini-Test</span>
+        <span class="pp-desc">33 slide · Mỗi bài giảng bắt đầu 1 mặt/trang mới</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="lectures_pure">
+        <span class="pp-title">📖 Chỉ 24 Bài Giảng Lý Thuyết</span>
+        <span class="pp-desc">Đủ 3 chương PH1121 · Bỏ qua Mini-Test</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="current_slide">
+        <span class="pp-title">📄 Slide Đang Xem</span>
+        <span class="pp-desc" id="pp-desc-current-slide">In bài giảng đang mở trên màn hình</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="exercises">
+        <span class="pp-title">✍️ 44 Bài Tập Định Hướng (Full Giải)</span>
+        <span class="pp-desc" id="pp-desc-exercises">Đề + Hình SVG + Nguồn công thức + Giải chép vở</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="exams_blank">
+        <span class="pp-title">📝 Bộ 5 Đề Thi Thử (Đề Trống)</span>
+        <span class="pp-desc">75 câu E1–E5 · Kèm đáp án tra nhanh cuối mỗi đề</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="exams_solved">
+        <span class="pp-title">✅ Bộ 5 Đề Thi Thử + Lời Giải Chi Tiết</span>
+        <span class="pp-desc">75 câu + Nguồn bài giảng + Chứng minh từng bước</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="current_exam_blank">
+        <span class="pp-title">🎯 Đề Đang Chọn (Đề Trống)</span>
+        <span class="pp-desc" id="pp-desc-current-exam-blank">In đề hiện tại để tự luyện trên giấy</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="current_exam_solved">
+        <span class="pp-title">📋 Đề Đang Chọn + Lời Giải</span>
+        <span class="pp-desc" id="pp-desc-current-exam-solved">In đề hiện tại kèm đáp án &amp; giải chi tiết</span>
+      </button>
+      <button class="print-preset-btn" data-print-mode="cheatsheet">
+        <span class="pp-title">⚡ Phao Tư Duy Tổng Hợp</span>
+        <span class="pp-desc">Tổng hợp công thức &amp; bẫy hay sai trước giờ thi</span>
+      </button>
+      <button class="print-preset-btn pp-highlight" data-print-mode="all">
+        <span class="pp-title">📚 TRỌN BỘ TOÀN SÁCH PH1121</span>
+        <span class="pp-desc">Bài giảng + 44 Bài tập + 5 Đề (Full) + Phao</span>
+      </button>
+    </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="view-panel active" id="view-lecture">
+      <div class="mobile-lec-bar" id="mobile-lec-bar">
+        <button class="mobile-toc-btn" id="btn-toggle-sidebar" aria-expanded="false" aria-controls="lecture-sidebar">
+          <span class="mobile-toc-ico">☰</span>
+          <span class="mobile-toc-meta">
+            <span class="mobile-toc-label" id="mobile-toc-label">Lộ trình bài giảng</span>
+            <span class="mobile-toc-sub" id="mobile-toc-sub">Slide 1 / 33</span>
+          </span>
+          <span class="mobile-toc-pct" id="mobile-toc-pct">0%</span>
+        </button>
+        <div class="mobile-quick-nav">
+          <button class="btn-mnav" id="btn-mob-prev" title="Slide trước" aria-label="Slide trước">‹</button>
+          <button class="btn-mnav btn-mnav-pri" id="btn-mob-next" title="Slide tiếp theo" aria-label="Slide tiếp theo">›</button>
+        </div>
+      </div>
+
+      <div class="lecture-shell">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <aside class="sidebar" id="lecture-sidebar">
+          <div class="sidebar-header">
+            <strong style="font-size:14.5px;">📚 Lộ Trình Bài Giảng</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn btn-sm" id="btn-reset-progress" title="Đặt lại tiến độ">Reset</button>
+              <button class="btn btn-sm mobile-close-sidebar" id="btn-close-sidebar" aria-label="Đóng mục lục">✕</button>
+            </div>
+          </div>
+          <div class="sidebar-progress">
+            <div id="progress-summary-txt" style="font-size:12px;color:var(--ink-muted);font-weight:600;"></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill-bar" style="width:0%"></div></div>
+          </div>
+          <div class="chap-jump-bar" id="chap-jump-bar"></div>
+          <div id="slide-sidebar-list"></div>
+        </aside>
+
+        <article class="slide-stage">
+          <div class="slide-top" id="slide-top-area"></div>
+          <div class="slide-body" id="slide-body-area"></div>
+          <div class="slide-footer">
+            <button class="btn" id="btn-prev-slide">⬅️ Slide trước <span class="kbd-hint">(←)</span></button>
+            <div class="slide-footer-tip">Mẹo: Dùng phím mũi tên <b>← / →</b> trên bàn phím để chuyển slide nhanh</div>
+            <button class="btn btn-primary" id="btn-next-slide">Slide tiếp theo <span class="kbd-hint">(→)</span> ➡️</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-exercises">
+      <div class="filter-bar">
+        <div class="pill-group">
+          <button class="pill-btn ex-chap-pill active" data-chap="all">Tất cả (44 bài)</button>
+          <button class="pill-btn ex-chap-pill" data-chap="1">Ch.1: Tĩnh điện (18)</button>
+          <button class="pill-btn ex-chap-pill" data-chap="2">Ch.2: Vật dẫn &amp; Tụ (6)</button>
+          <button class="pill-btn ex-chap-pill" data-chap="3">Ch.3 / BT 4: Từ trường (20)</button>
+        </div>
+        <div class="filter-controls">
+          <button class="btn btn-amber btn-sm" id="btn-ex-notebook">🖨️ Mở tất cả để chép vở / Nộp cô</button>
+          <select id="ex-pattern-select" class="filter-select">
+            <option value="all">-- Tất cả 11 Dạng Toán --</option>
+          </select>
+          <input type="text" class="search-input" id="ex-search-input" placeholder="Tìm số bài (vd: 1.33, 4.20) hoặc từ khóa..." />
+        </div>
+      </div>
+      <div id="ex-count-badge" class="ex-count-badge"></div>
+      <div id="ex-list-container"></div>
+    </section>
+
+    <section class="view-panel" id="view-exam">
+      <div class="exam-selector-grid" id="exam-selector-area"></div>
+      <div id="exam-arena-area"></div>
+    </section>
+
+    <section class="view-panel" id="view-cheatsheet">
+      <div id="cheatsheet-container"></div>
+    </section>
+  </main>
+
+  <div id="print-root" aria-hidden="true"></div>
+
+  <script src="data_helpers.js"></script>
+  <script src="data_slides_1.js"></script>
+  <script src="data_slides_2.js"></script>
+  <script src="data_slides_3.js"></script>
+  <script src="data_exercises_1.js"></script>
+  <script src="data_exercises_2.js"></script>
+  <script src="data_exams_1.js"></script>
+  <script src="data_exams_2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
